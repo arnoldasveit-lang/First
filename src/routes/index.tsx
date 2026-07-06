@@ -82,18 +82,21 @@ const portfolioItems = [
     category: "Restaurant",
     description: "A warm, inviting website with online reservations, menu display, and photo gallery.",
     image: "/images/portfolio-1.jpg",
+    link: "/portfolio/bella-napoli",
   },
   {
-    title: "Main Street Boutique",
-    category: "Retail",
-    description: "An elegant e-commerce store with product catalog, cart, and secure checkout.",
+    title: "GreenScape PDX",
+    category: "Landscaping",
+    description: "A professional landscaping company site with services, gallery, and consultation booking.",
     image: "/images/portfolio-2.jpg",
+    link: "/portfolio/greenscape",
   },
   {
     title: "BrightSmile Dental",
     category: "Healthcare",
     description: "A professional booking platform with appointment scheduling and patient portal.",
     image: "/images/portfolio-3.jpg",
+    link: "#contact",
   },
 ];
 
@@ -395,9 +398,10 @@ function Home() {
 
           <div className="mt-16 grid gap-8 md:grid-cols-3">
             {portfolioItems.map((item) => (
-              <div
+              <a
                 key={item.title}
-                className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all hover:shadow-xl dark:border-gray-800 dark:bg-gray-950"
+                href={item.link}
+                className="group block overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all hover:shadow-xl dark:border-gray-800 dark:bg-gray-950"
               >
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
@@ -413,7 +417,7 @@ function Home() {
                   <h3 className="mt-1 text-lg font-bold">{item.title}</h3>
                   <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{item.description}</p>
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         </div>
@@ -649,7 +653,7 @@ function Home() {
           </div>
 
           <div className="mt-8 border-t border-gray-200 pt-8 text-center text-sm text-gray-400 dark:border-gray-800">
-            <p>&copy; {new Date().getFullYear()} PixelCraft Sites. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} Arnold's Sites. All rights reserved.</p>
           </div>
         </div>
       </footer>
